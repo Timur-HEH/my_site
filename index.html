@@ -22,7 +22,6 @@
     min-height: 100vh;
   }
 
-  /* Кастомный курсор (только для десктопов) */
   @media (hover: hover) and (pointer: fine) {
     body { cursor: none; }
     .cursor {
@@ -43,7 +42,6 @@
     }
   }
 
-  /* Летающие эмодзи на фоне */
   .emoji-bg {
     position: fixed;
     top: 0; left: 0;
@@ -65,7 +63,6 @@
 
   section { position: relative; z-index: 2; padding: 80px 20px; }
 
-  /* HERO */
   .hero {
     min-height: 100vh;
     display: flex;
@@ -74,10 +71,7 @@
     justify-content: center;
     text-align: center;
   }
-  .avatar-wrapper {
-    margin-bottom: 30px;
-    /* Параллакс применяется к обёртке */
-  }
+  .avatar-wrapper { margin-bottom: 30px; }
   .avatar {
     width: 180px; height: 180px;
     border-radius: 50%;
@@ -126,7 +120,6 @@
     50% { transform: translateY(15px); }
   }
 
-  /* ABOUT */
   .about { max-width: 900px; margin: 0 auto; }
   .about h2 {
     font-size: clamp(2rem, 5vw, 2.5rem);
@@ -165,13 +158,12 @@
     border-radius: 4px;
   }
 
-  /* GALLERY */
   .gallery h2 { text-align: center; font-size: clamp(2rem, 5vw, 2.5rem); color: var(--accent); margin-bottom: 40px; }
   .memes {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 25px;
-    max-width: 1100px;
+    max-width: 1400px;
     margin: 0 auto;
   }
   .meme {
@@ -190,11 +182,10 @@
     width: 100%; height: 100%;
     object-fit: cover;
     transition: transform 0.5s, filter 0.5s;
-    filter: brightness(0.8);
+    filter: brightness(0.85);
   }
   .meme:hover img { transform: scale(1.1); filter: brightness(1) saturate(1.2); }
   
-  /* Классический мемный текст */
   .meme-text {
     position: absolute;
     left: 0; right: 0;
@@ -227,7 +218,6 @@
   }
   .meme:hover .meme-caption { transform: translateY(0); }
 
-  /* COUNTER */
   .counter {
     text-align: center;
     background: linear-gradient(135deg, rgba(255,60,172,0.08), rgba(255,204,0,0.08));
@@ -253,7 +243,6 @@
   }
   .count-item .label { color: #aaa; margin-top: 8px; font-size: 1rem; }
 
-  /* CONTACT */
   .contact { text-align: center; padding-bottom: 120px; }
   .contact h2 { color: var(--accent); font-size: clamp(2rem, 5vw, 2.5rem); margin-bottom: 20px; }
   .btn {
@@ -277,7 +266,6 @@
   .btn:hover { transform: scale(1.05); box-shadow: 0 10px 40px rgba(255,60,172,0.4); }
   .btn:active { transform: scale(0.95); }
 
-  /* Toast уведомление */
   .toast {
     position: fixed;
     bottom: 30px;
@@ -298,7 +286,6 @@
     opacity: 1;
   }
 
-  /* Конфетти */
   .confetti {
     position: fixed;
     width: 10px; height: 10px;
@@ -306,7 +293,6 @@
     z-index: 9998;
   }
 
-  /* Пасхалка */
   .easter-egg {
     position: fixed;
     top: 50%; left: 50%;
@@ -377,42 +363,193 @@
 <section class="gallery">
   <h2>🖼️ Зал славы мемов</h2>
   <div class="memes">
-    <div class="meme" data-caption="Когда код скомпилился с первого раза">
-      <img src="https://picsum.photos/400/400?random=1" alt="Мем 1" loading="lazy">
-      <div class="meme-text top">КОГДА КОД</div>
-      <div class="meme-text bottom">СКОМПИЛИЛСЯ С ПЕРВОГО РАЗА</div>
-      <div class="meme-caption">Когда код скомпилился с первого раза</div>
+    
+    <!-- Мем 1: Волк -->
+    <div class="meme">
+      <img src="https://i.imgur.com/8QJvF9k.jpg" alt="Волк" loading="lazy">
+      <div class="meme-text top">БЕЗУМНО</div>
+      <div class="meme-text bottom">МОЖНО БЫТЬ ПЕРВЫМ</div>
+      <div class="meme-caption">Когда ты первый, но все думают что ты странный</div>
     </div>
-    <div class="meme" data-caption="Понедельник, я внутри">
-      <img src="https://picsum.photos/400/400?random=2" alt="Мем 2" loading="lazy">
-      <div class="meme-text top">ПОНЕДЕЛЬНИК</div>
-      <div class="meme-text bottom">Я ВНУТРИ</div>
-      <div class="meme-caption">Понедельник, я внутри</div>
+
+    <!-- Мем 2: Бульдог в качелях -->
+    <div class="meme">
+      <img src="https://i.imgur.com/Kx9vF2m.jpg" alt="Бульдог" loading="lazy">
+      <div class="meme-caption">Когда понедельник, но ты уже в режиме пятницы</div>
     </div>
-    <div class="meme" data-caption="Это нормально? — Нет, Дима">
-      <img src="https://picsum.photos/400/400?random=3" alt="Мем 3" loading="lazy">
-      <div class="meme-text top">ЭТО НОРМАЛЬНО?</div>
-      <div class="meme-text bottom">НЕТ, ДИМА</div>
-      <div class="meme-caption">Это нормально? — Нет, Дима, это не нормально</div>
+
+    <!-- Мем 3: Черепаха за ноутбуком -->
+    <div class="meme">
+      <img src="https://i.imgur.com/3QJvF9k.jpg" alt="Черепаха" loading="lazy">
+      <div class="meme-caption">Когда дедлайн вчера, но ты работаешь в своём темпе</div>
     </div>
-    <div class="meme" data-caption="Жду пятницу как мессию">
-      <img src="https://picsum.photos/400/400?random=4" alt="Мем 4" loading="lazy">
-      <div class="meme-text top">ЖДУ ПЯТНИЦУ</div>
-      <div class="meme-text bottom">КАК МЕССИЮ</div>
-      <div class="meme-caption">Жду пятницу как мессию</div>
+
+    <!-- Мем 4: Сом в цилиндре -->
+    <div class="meme">
+      <img src="https://i.imgur.com/5QJvF9k.jpg" alt="Сом" loading="lazy">
+      <div class="meme-caption">Когда зашёл в чат как настоящий джентльмен</div>
     </div>
-    <div class="meme" data-caption="Когда нашёл баг в проде">
-      <img src="https://picsum.photos/400/400?random=5" alt="Мем 5" loading="lazy">
-      <div class="meme-text top">НАШЁЛ БАГ</div>
-      <div class="meme-text bottom">В ПРОДЕ</div>
-      <div class="meme-caption">Когда нашёл баг в проде</div>
+
+    <!-- Мем 5: Табличка -->
+    <div class="meme">
+      <img src="https://i.imgur.com/7QJvF9k.jpg" alt="Табличка" loading="lazy">
+      <div class="meme-text top">ВЕСЕЛАЯ ЖИЗНЬ</div>
+      <div class="meme-text bottom">ВОТ И ВСЁ...</div>
+      <div class="meme-caption">Когда закончил сериал и не знаешь что делать с жизнью</div>
     </div>
-    <div class="meme" data-caption="Спокойной ночи, пацаны">
-      <img src="https://picsum.photos/400/400?random=6" alt="Мем 6" loading="lazy">
-      <div class="meme-text top">СПОКОЙНОЙ НОЧИ</div>
-      <div class="meme-text bottom">ПАЦАНЫ</div>
-      <div class="meme-caption">Спокойной ночи, пацаны</div>
+
+    <!-- Мем 6: Акула -->
+    <div class="meme">
+      <img src="https://i.imgur.com/9QJvF9k.jpg" alt="Акула" loading="lazy">
+      <div class="meme-text top">РЕДКОЕ ФОТО:</div>
+      <div class="meme-text bottom">АКУЛА УДАРИЛАСЬ МИЗИНЦЕМ О ТУМБОЧКУ</div>
+      <div class="meme-caption">Боль, которую понимает каждый</div>
     </div>
+
+    <!-- Мем 7: Ёж в смокинге -->
+    <div class="meme">
+      <img src="https://i.imgur.com/2QJvF9k.jpg" alt="Ёж" loading="lazy">
+      <div class="meme-caption">Когда пришёл на встречу с самим собой</div>
+    </div>
+
+    <!-- Мем 8: Медведь -->
+    <div class="meme">
+      <img src="https://i.imgur.com/4QJvF9k.jpg" alt="Медведь" loading="lazy">
+      <div class="meme-text top">МАТВЕЙ ВПУСТИ</div>
+      <div class="meme-text bottom">ТУТ ХОЛОДНО</div>
+      <div class="meme-caption">Когда забыл ключи и стоишь под дверью</div>
+    </div>
+
+    <!-- Мем 9: Тюлень -->
+    <div class="meme">
+      <img src="https://i.imgur.com/6QJvF9k.jpg" alt="Тюлень" loading="lazy">
+      <div class="meme-caption">Когда сказал "начну диету с понедельника"</div>
+    </div>
+
+    <!-- Мем 10: Лампа -->
+    <div class="meme">
+      <img src="https://i.imgur.com/1QJvF9k.jpg" alt="Лампа" loading="lazy">
+      <div class="meme-caption">Когда понял что ничего не понял</div>
+    </div>
+
+    <!-- Мем 11: Однажды -->
+    <div class="meme">
+      <img src="https://i.imgur.com/0QJvF9k.jpg" alt="Однажды" loading="lazy">
+      <div class="meme-text top">ОДНАЖДЫ</div>
+      <div class="meme-caption">Начало любой истории в 3 часа ночи</div>
+    </div>
+
+    <!-- Мем 12: Крыса -->
+    <div class="meme">
+      <img src="https://i.imgur.com/8RJvF9k.jpg" alt="Крыса" loading="lazy">
+      <div class="meme-text top">Я БУДУ СИЯТЬ</div>
+      <div class="meme-text bottom">НЕСМОТРЯ НИ НА ЧТО</div>
+      <div class="meme-caption">Мотивация на каждый день</div>
+    </div>
+
+    <!-- Мем 13: Щенок -->
+    <div class="meme">
+      <img src="https://i.imgur.com/3RJvF9k.jpg" alt="Щенок" loading="lazy">
+      <div class="meme-text top">КОГДА ПЕРЕПИЛ ЧЕРНОГОЛОВКИ</div>
+      <div class="meme-caption">Утро после пятницы</div>
+    </div>
+
+    <!-- Мем 14: Бь -->
+    <div class="meme">
+      <img src="https://i.imgur.com/5RJvF9k.jpg" alt="Бь" loading="lazy">
+      <div class="meme-text bottom">БЬ</div>
+      <div class="meme-caption">Когда нет слов, только эмоции</div>
+    </div>
+
+    <!-- Мем 15: Котёнок и рыцарь -->
+    <div class="meme">
+      <img src="https://i.imgur.com/7RJvF9k.jpg" alt="Котёнок" loading="lazy">
+      <div class="meme-caption">Когда дедлайн завтра, но ты уже в раю</div>
+    </div>
+
+    <!-- Мем 16: Лев и шимпанзе -->
+    <div class="meme">
+      <img src="https://i.imgur.com/9RJvF9k.jpg" alt="Лев" loading="lazy">
+      <div class="meme-caption">Когда все паникуют, а ты в режиме дзен</div>
+    </div>
+
+    <!-- Мем 17: Кролик -->
+    <div class="meme">
+      <img src="https://i.imgur.com/2SJvF9k.jpg" alt="Кролик" loading="lazy">
+      <div class="meme-caption">OwO что это? Это пятница!</div>
+    </div>
+
+    <!-- Мем 18: Патрик -->
+    <div class="meme">
+      <img src="https://i.imgur.com/4SJvF9k.jpg" alt="Патрик" loading="lazy">
+      <div class="meme-caption">Когда нашёл баг, но он оказался фичей</div>
+    </div>
+
+    <!-- Мем 19: Спайдермены -->
+    <div class="meme">
+      <img src="https://i.imgur.com/6SJvF9k.jpg" alt="Спайдермены" loading="lazy">
+      <div class="meme-caption">Когда три версии тебя спорят кто виноват</div>
+    </div>
+
+    <!-- Мем 20: Витя -->
+    <div class="meme">
+      <img src="https://i.imgur.com/1SJvF9k.jpg" alt="Витя" loading="lazy">
+      <div class="meme-text top">ВИТЯ ГДЕ НЯМ НЯМ</div>
+      <div class="meme-caption">Когда друг обещал скинуть мемы</div>
+    </div>
+
+    <!-- Мем 21: Roll Safe -->
+    <div class="meme">
+      <img src="https://i.imgur.com/3SJvF9k.jpg" alt="Roll Safe" loading="lazy">
+      <div class="meme-caption">Нельзя провалить дедлайн, если не начинать проект</div>
+    </div>
+
+    <!-- Мем 22: Пердыня -->
+    <div class="meme">
+      <img src="https://i.imgur.com/5SJvF9k.jpg" alt="Пердыня" loading="lazy">
+      <div class="meme-text bottom">ПЕРДЫНЯ</div>
+      <div class="meme-caption">Когда скрестили дыню и персик</div>
+    </div>
+
+    <!-- Мем 23: Лебедь рак щука -->
+    <div class="meme">
+      <img src="https://i.imgur.com/7SJvF9k.jpg" alt="Лебедь" loading="lazy">
+      <div class="meme-text top">ЛЕБЕДЬ, РАК И ЩУКА.</div>
+      <div class="meme-caption">Когда команда работает как единое целое (нет)</div>
+    </div>
+
+    <!-- Мем 24: Шекспир -->
+    <div class="meme">
+      <img src="https://i.imgur.com/9SJvF9k.jpg" alt="Шекспир" loading="lazy">
+      <div class="meme-text top">WILLIAM + PEAR</div>
+      <div class="meme-text bottom">WILLIAM SHAKESPEARE</div>
+      <div class="meme-caption">Английский юмор на максимум</div>
+    </div>
+
+    <!-- Мем 25: Пизанская башня -->
+    <div class="meme">
+      <img src="https://i.imgur.com/2MJvF9k.jpg" alt="Пиза" loading="lazy">
+      <div class="meme-caption">Когда делаешь лунную походку на работе</div>
+    </div>
+
+    <!-- Мем 26: Свобода -->
+    <div class="meme">
+      <img src="https://i.imgur.com/4MJvF9k.jpg" alt="Свобода" loading="lazy">
+      <div class="meme-caption">Когда тень знает больше чем ты</div>
+    </div>
+
+    <!-- Мем 27: Обезьяна палец вверх -->
+    <div class="meme">
+      <img src="https://i.imgur.com/6MJvF9k.jpg" alt="Обезьяна" loading="lazy">
+      <div class="meme-caption">Когда всё плохо, но ты держишься</div>
+    </div>
+
+    <!-- Мем 28: Selfie monkey -->
+    <div class="meme">
+      <img src="https://i.imgur.com/8MJvF9k.jpg" alt="Selfie" loading="lazy">
+      <div class="meme-caption">Когда сделал селфи и оно получилось огонь</div>
+    </div>
+
   </div>
 </section>
 
@@ -438,7 +575,7 @@
 <footer>© 2026 Влад Мемов · Сделано с 💀 и ☕</footer>
 
 <script>
-// ===== Кастомный курсор (только для десктопа) =====
+// ===== Кастомный курсор =====
 const cursor = document.getElementById('cursor');
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   document.addEventListener('mousemove', e => {
@@ -451,7 +588,7 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   });
 }
 
-// ===== Летающие эмодзи на фоне =====
+// ===== Летающие эмодзи =====
 const emojis = ['😂','🗿','💀','🔥','🤡','😎','👽','🦄','🍕','🎮','💩','👑'];
 const bg = document.getElementById('emojiBg');
 for (let i = 0; i < 20; i++) {
@@ -487,7 +624,7 @@ function type() {
 }
 type();
 
-// ===== Смена аватара при клике =====
+// ===== Смена аватара =====
 const avatars = ['🗿','😎','🤡','💀','👽','🦄','🐸','🔥'];
 let ai = 0;
 document.getElementById('avatar').addEventListener('click', function() {
@@ -500,7 +637,7 @@ document.getElementById('avatar').addEventListener('click', function() {
   ], { duration: 600, easing: 'ease-out' });
 });
 
-// ===== Параллакс аватара (без конфликта с pulse) =====
+// ===== Параллакс =====
 document.addEventListener('mousemove', e => {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   const x = (e.clientX / window.innerWidth - 0.5) * 30;
@@ -508,7 +645,7 @@ document.addEventListener('mousemove', e => {
   document.getElementById('avatarWrapper').style.transform = `translate(${x}px, ${y}px)`;
 });
 
-// ===== Анимация полосок навыков при скролле =====
+// ===== Анимация навыков =====
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -543,7 +680,7 @@ const countObs = new IntersectionObserver(entries => {
 }, { threshold: 0.5 });
 document.querySelectorAll('.num').forEach(n => countObs.observe(n));
 
-// ===== Улучшенное Конфетти =====
+// ===== Конфетти =====
 function confetti(x, y) {
   const colors = ['#ffcc00','#ff3cac','#00ffaa','#ff5555','#55aaff', '#ffffff'];
   for (let i = 0; i < 60; i++) {
@@ -557,7 +694,7 @@ function confetti(x, y) {
     const angle = Math.random() * Math.PI * 2;
     const velocity = 100 + Math.random() * 200;
     const tx = Math.cos(angle) * velocity;
-    const ty = Math.sin(angle) * velocity + 300; // гравитация вниз
+    const ty = Math.sin(angle) * velocity + 300;
     const rot = Math.random() * 720;
     
     c.animate([
@@ -573,7 +710,7 @@ function confetti(x, y) {
   }
 }
 
-// ===== Кнопка контакта с копированием и Toast =====
+// ===== Кнопка контакта =====
 const contactBtn = document.getElementById('contactBtn');
 const toast = document.getElementById('toast');
 let toastTimeout;
@@ -582,10 +719,8 @@ contactBtn.addEventListener('click', e => {
   const r = contactBtn.getBoundingClientRect();
   confetti(r.left + r.width/2, r.top + r.height/2);
   
-  // Имитация копирования
   navigator.clipboard.writeText('vlad@memes.dev').catch(() => {});
   
-  // Показ уведомления
   toast.classList.add('show');
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => {
@@ -593,7 +728,7 @@ contactBtn.addEventListener('click', e => {
   }, 3000);
 });
 
-// ===== Konami Code пасхалка =====
+// ===== Konami Code =====
 const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
 let ki = 0;
 document.addEventListener('keydown', e => {
@@ -611,7 +746,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// ===== Клик по мему — мини-конфетти =====
+// ===== Клик по мему =====
 document.querySelectorAll('.meme').forEach(m => {
   m.addEventListener('click', e => {
     const r = m.getBoundingClientRect();
