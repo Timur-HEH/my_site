@@ -6,752 +6,572 @@
 <meta name="description" content="Портфолио Влада Мемова — Chief Meme Officer, архитектора кринжа и повелителя рофлов.">
 <title>Влад Мемов — Chief Meme Officer</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --bg: #0f0f1e;
-    --accent: #ffcc00;
-    --accent2: #ff3cac;
-    --text: #f5f5f5;
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#0d0b1e; --surface:#171432; --surface2:#201b45;
+    --ink:#f7f3e9; --muted:#a9a3c2;
+    --acid:#ffcc00; --magenta:#ff3cac; --cyan:#22d3ee; --lime:#a3e635;
+    --violet:#7c5cff; --danger:#ff5555; --info:#55aaff;
+    --grad:linear-gradient(90deg,var(--acid),var(--magenta) 55%,var(--cyan));
+    --nav-h:64px;
   }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    overflow-x: hidden;
-    min-height: 100vh;
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink);
+    overflow-x:hidden; min-height:100vh;
   }
+  ::selection{ background:var(--magenta); color:#000; }
+  :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px; }
 
-  @media (hover: hover) and (pointer: fine) {
-    body { cursor: none; }
-    .cursor {
-      position: fixed;
-      width: 30px; height: 30px;
-      border: 2px solid var(--accent);
-      border-radius: 50%;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 9999;
-      transition: transform 0.15s, background 0.2s, width 0.2s, height 0.2s;
-      mix-blend-mode: difference;
+  /* Скроллбар в стиле сайта */
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-track{ background:var(--surface); }
+  ::-webkit-scrollbar-thumb{ background:linear-gradient(var(--acid),var(--magenta)); border-radius:8px; border:2px solid var(--surface); }
+  ::-webkit-scrollbar-thumb:hover{ background:linear-gradient(var(--cyan),var(--violet)); }
+  html{ scrollbar-color:var(--magenta) var(--surface); scrollbar-width:thin; }
+
+  /* Курсор — только десктоп */
+  @media (hover:hover) and (pointer:fine){
+    body, a, button, .meme, .avatar { cursor:none; }
+    .cursor{
+      position:fixed; width:30px; height:30px; border:2px solid var(--acid);
+      border-radius:50%; pointer-events:none; transform:translate(-50%,-50%);
+      z-index:9999; transition:width .2s,height .2s,background .2s,border-color .2s;
+      mix-blend-mode:difference;
     }
-    .cursor.hover { 
-      width: 50px; height: 50px; 
-      background: rgba(255, 204, 0, 0.2); 
-      border-color: var(--accent2);
-    }
+    .cursor.hover{ width:52px; height:52px; background:rgba(255,204,0,.25); border-color:var(--cyan); }
   }
+  @media (hover:none){ .cursor{ display:none; } }
 
-  .emoji-bg {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
+  /* Фон: аврора + зерно + эмодзи */
+  .aurora{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .aurora i{ position:absolute; border-radius:50%; filter:blur(90px); opacity:.28; }
+  .aurora i:nth-child(1){ width:52vw; height:52vw; left:-12vw; top:-14vw; background:radial-gradient(circle,var(--magenta),transparent 65%); animation:drift1 26s ease-in-out infinite alternate; }
+  .aurora i:nth-child(2){ width:46vw; height:46vw; right:-10vw; top:22vh; background:radial-gradient(circle,var(--cyan),transparent 65%); animation:drift2 32s ease-in-out infinite alternate; }
+  .aurora i:nth-child(3){ width:40vw; height:40vw; left:24vw; bottom:-18vw; background:radial-gradient(circle,var(--violet),transparent 65%); animation:drift1 38s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1{ to{ transform:translate(9vw,7vh) scale(1.15); } }
+  @keyframes drift2{ to{ transform:translate(-8vw,-6vh) scale(.9); } }
+  body::after{
+    content:''; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  .emoji-bg span {
-    position: absolute;
-    font-size: 2rem;
-    opacity: 0.12;
-    animation: float linear infinite;
-  }
-  @keyframes float {
-    from { transform: translateY(110vh) rotate(0deg); }
-    to   { transform: translateY(-20vh) rotate(360deg); }
-  }
+  .emoji-bg{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .emoji-bg span{ position:absolute; opacity:.12; animation:float linear infinite; }
+  @keyframes float{ from{ transform:translateY(110vh) rotate(0deg);} to{ transform:translateY(-20vh) rotate(360deg);} }
 
-  section { position: relative; z-index: 2; padding: 80px 20px; }
+  /* Прогресс скролла + навбар */
+  .progress{ position:fixed; top:0; left:0; height:3px; width:0; background:var(--grad); z-index:1002; }
+  nav{
+    position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:1001;
+    display:flex; align-items:center; gap:18px; padding:0 20px;
+    background:rgba(13,11,30,.72); backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(124,92,255,.25);
+  }
+  .logo{ font-weight:800; font-size:1.05rem; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; white-space:nowrap; }
+  .nav-links{ display:flex; gap:6px; margin-left:auto; }
+  .nav-links a{
+    color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600;
+    padding:8px 12px; border-radius:999px; border:1px solid transparent; transition:.25s;
+  }
+  .nav-links a:hover{ color:var(--ink); border-color:rgba(34,211,238,.4); }
+  .nav-links a.active{ color:#000; background:var(--grad); }
+  .sound-btn{
+    margin-left:8px; background:var(--surface2); color:var(--ink); border:1px solid rgba(163,230,53,.4);
+    border-radius:999px; padding:8px 14px; font-size:.85rem; font-weight:700; transition:.25s;
+  }
+  .sound-btn[aria-pressed="false"]{ border-color:rgba(255,85,85,.5); color:var(--muted); }
+  @media (max-width:600px){ .nav-links a span{ display:none; } .nav-links a{ padding:8px 10px; font-size:1rem; } .logo{ font-size:.95rem; } }
 
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-  .avatar-wrapper { margin-bottom: 30px; }
-  .avatar {
-    width: 180px; height: 180px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 6rem;
-    box-shadow: 0 0 60px rgba(255, 60, 172, 0.5);
-    animation: pulse 3s ease-in-out infinite;
-    user-select: none;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .avatar { cursor: none; }
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 60px rgba(255, 60, 172, 0.5); }
-    50% { transform: scale(1.05); box-shadow: 0 0 90px rgba(255, 204, 0, 0.7); }
-  }
-  h1 {
-    font-size: clamp(2.5rem, 8vw, 5rem);
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin-bottom: 15px;
-    line-height: 1.1;
-  }
-  .typed { font-size: 1.3rem; color: #aaa; min-height: 1.5em; font-weight: 500; }
-  .typed::after {
-    content: '|';
-    animation: blink 0.7s infinite;
-    color: var(--accent);
-  }
-  @keyframes blink { 50% { opacity: 0; } }
+  section{ position:relative; z-index:2; padding:90px 20px; scroll-margin-top:calc(var(--nav-h) + 12px); }
+  .reveal{ opacity:0; transform:translateY(34px); transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1); }
+  .reveal.in{ opacity:1; transform:none; }
 
-  .scroll-hint {
-    position: absolute;
-    bottom: 40px;
-    font-size: 2rem;
-    animation: bounce 2s infinite;
-    opacity: 0.7;
+  /* HERO */
+  .hero{ min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .avatar-wrapper{ margin-bottom:30px; animation:fadeUp .8s .1s both; }
+  .avatar{
+    width:180px; height:180px; border-radius:50%;
+    background:linear-gradient(135deg,var(--acid),var(--magenta) 60%,var(--violet));
+    display:flex; align-items:center; justify-content:center; font-size:6rem;
+    box-shadow:0 0 60px rgba(255,60,172,.5); animation:pulse 3s ease-in-out infinite; user-select:none;
   }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(15px); }
-  }
+  @keyframes pulse{ 0%,100%{ transform:scale(1); box-shadow:0 0 60px rgba(255,60,172,.5);} 50%{ transform:scale(1.05); box-shadow:0 0 90px rgba(255,204,0,.7);} }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(26px);} to{ opacity:1; transform:none;} }
+  h1{ font-size:clamp(2.5rem,8vw,5rem); background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:15px; line-height:1.1; animation:fadeUp .8s .25s both; }
+  .typed{ font-size:1.3rem; color:var(--muted); min-height:1.5em; font-weight:500; animation:fadeUp .8s .4s both; }
+  .typed::after{ content:'|'; animation:blink .7s infinite; color:var(--acid); }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .scroll-hint{ position:absolute; bottom:36px; font-size:2rem; opacity:.7; animation:bounce 2s infinite, fadeUp .8s .6s both; }
+  @keyframes bounce{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(15px);} }
 
-  .about { max-width: 900px; margin: 0 auto; }
-  .about h2 {
-    font-size: clamp(2rem, 5vw, 2.5rem);
-    text-align: center;
-    margin-bottom: 40px;
-    color: var(--accent);
-  }
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
-  .skill {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    padding: 25px;
-    border-radius: 16px;
-    transition: transform 0.3s, border-color 0.3s, background 0.3s;
-    backdrop-filter: blur(5px);
-  }
-  .skill:hover {
-    transform: translateY(-8px);
-    border-color: var(--accent);
-    background: rgba(255,255,255,0.06);
-  }
-  .skill .emoji { font-size: 3rem; display: block; margin-bottom: 10px; }
-  .skill h3 { margin-bottom: 10px; color: var(--accent2); font-size: 1.2rem; }
-  .bar {
-    height: 8px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 4px;
-    overflow: hidden;
-    margin-top: 15px;
-  }
-  .bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    width: 0;
-    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
-    border-radius: 4px;
-  }
+  /* Бегущая строка */
+  .ticker{ position:relative; z-index:2; overflow:hidden; border-block:1px solid rgba(124,92,255,.3); background:rgba(23,20,50,.6); padding:12px 0; }
+  .ticker-track{ display:flex; gap:34px; width:max-content; animation:tick 28s linear infinite; font-weight:700; color:var(--muted); white-space:nowrap; }
+  .ticker:hover .ticker-track{ animation-play-state:paused; }
+  .ticker-track b{ color:var(--acid); } .ticker-track em{ color:var(--cyan); font-style:normal; } .ticker-track s{ color:var(--magenta); text-decoration:none; }
+  @keyframes tick{ to{ transform:translateX(-50%); } }
 
-  .gallery h2 { text-align: center; font-size: clamp(2rem, 5vw, 2.5rem); color: var(--accent); margin-bottom: 40px; }
-  .memes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-  .meme {
-    position: relative;
-    aspect-ratio: 1;
-    border-radius: 16px;
-    overflow: hidden;
-    background: #1a1a2e;
-    transition: transform 0.4s, box-shadow 0.4s;
-  }
-  .meme:hover {
-    transform: translateY(-5px) scale(1.02);
-    box-shadow: 0 15px 40px rgba(255, 60, 172, 0.2);
-  }
-  .meme img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s, filter 0.5s;
-    filter: brightness(0.85);
-  }
-  .meme:hover img { transform: scale(1.1); filter: brightness(1) saturate(1.2); }
-  
-  .meme-text {
-    position: absolute;
-    left: 0; right: 0;
-    text-align: center;
-    font-family: 'Impact', 'Arial Black', sans-serif;
-    font-size: clamp(1.2rem, 4vw, 1.8rem);
-    color: white;
-    text-transform: uppercase;
-    text-shadow: 
-      -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
-      0 0 10px rgba(0,0,0,0.8);
-    padding: 10px;
-    pointer-events: none;
-    letter-spacing: 1px;
-  }
-  .meme-text.top { top: 10px; }
-  .meme-text.bottom { bottom: 10px; }
+  /* ABOUT */
+  .about{ max-width:960px; margin:0 auto; }
+  h2{ font-size:clamp(2rem,5vw,2.5rem); text-align:center; margin-bottom:40px; color:var(--acid); }
+  .skills{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:25px; }
+  .skill{ background:rgba(23,20,50,.6); border:1px solid rgba(124,92,255,.22); padding:25px; border-radius:16px; transition:transform .3s,border-color .3s,box-shadow .3s; backdrop-filter:blur(6px); }
+  .skill:hover{ transform:translateY(-8px); border-color:var(--cyan); box-shadow:0 14px 40px rgba(34,211,238,.15); }
+  .skill .emoji{ font-size:3rem; display:block; margin-bottom:10px; }
+  .skill h3{ margin-bottom:10px; color:var(--magenta); font-size:1.2rem; }
+  .skill p{ color:var(--muted); }
+  .bar{ height:8px; background:rgba(255,255,255,.1); border-radius:4px; overflow:hidden; margin-top:15px; }
+  .bar-fill{ height:100%; background:var(--grad); width:0; transition:width 1.5s cubic-bezier(.22,1,.36,1); border-radius:4px; }
 
-  .meme-caption {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    background: linear-gradient(transparent, rgba(0,0,0,0.95));
-    padding: 40px 15px 15px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    transform: translateY(100%);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    text-align: center;
-    color: var(--accent);
-  }
-  .meme:hover .meme-caption { transform: translateY(0); }
+  /* GALLERY */
+  .gallery-head{ max-width:1400px; margin:0 auto 26px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center; }
+  .chip{ background:var(--surface2); color:var(--muted); border:1px solid rgba(124,92,255,.3); border-radius:999px; padding:9px 16px; font-weight:700; font-size:.88rem; transition:.25s; }
+  .chip:hover{ color:var(--ink); border-color:var(--cyan); }
+  .chip.on{ color:#000; background:var(--grad); border-color:transparent; }
+  .shuffle-btn{ background:transparent; color:var(--lime); border:1px dashed rgba(163,230,53,.6); border-radius:999px; padding:9px 16px; font-weight:800; font-size:.88rem; transition:.25s; }
+  .shuffle-btn:hover{ background:rgba(163,230,53,.12); transform:rotate(-1deg) scale(1.04); }
+  .memes{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:24px; max-width:1400px; margin:0 auto; }
+  .meme{ position:relative; aspect-ratio:1; border-radius:16px; overflow:hidden; background:var(--surface); border:1px solid rgba(124,92,255,.2); transition:transform .4s,box-shadow .4s,border-color .4s; animation:cardIn .5s both; }
+  @keyframes cardIn{ from{ opacity:0; transform:translateY(22px) scale(.96);} to{ opacity:1; transform:none;} }
+  .meme:hover{ transform:translateY(-6px) scale(1.02); box-shadow:0 16px 44px rgba(255,60,172,.22); border-color:var(--magenta); }
+  .meme img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s,filter .5s,opacity .3s; filter:brightness(.88) saturate(1.05); }
+  .meme img.loading{ opacity:.35; }
+  .meme:hover img{ transform:scale(1.08); filter:brightness(1) saturate(1.25); }
+  .meme-text{ position:absolute; left:0; right:0; text-align:center; font-family:Impact,'Arial Black',sans-serif; font-size:clamp(1.05rem,3.4vw,1.5rem); color:#fff; text-transform:uppercase; letter-spacing:1px; padding:10px; pointer-events:none; text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 0 12px rgba(0,0,0,.85); }
+  .meme-text.top{ top:8px; } .meme-text.bottom{ bottom:8px; }
+  .meme-caption{ position:absolute; left:0; right:0; bottom:0; background:linear-gradient(transparent,rgba(13,11,30,.96) 40%); padding:44px 44px 14px 14px; font-size:.92rem; font-weight:700; color:var(--acid); transform:translateY(102%); transition:transform .4s cubic-bezier(.22,1,.36,1); }
+  .meme:hover .meme-caption, .meme:focus-within .meme-caption{ transform:none; }
+  .reroll{ position:absolute; right:10px; bottom:10px; z-index:3; width:38px; height:38px; border-radius:50%; border:1px solid rgba(34,211,238,.6); background:rgba(13,11,30,.8); color:var(--cyan); font-size:1.05rem; opacity:0; transform:scale(.7); transition:.25s; }
+  .meme:hover .reroll, .meme:focus-within .reroll{ opacity:1; transform:none; }
+  .reroll:hover{ background:var(--cyan); color:#000; }
+  .reroll.spin{ animation:spin .5s ease; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .gallery-note{ text-align:center; color:var(--muted); font-size:.85rem; margin-top:26px; }
+  .gallery-note b{ color:var(--cyan); }
 
-  .counter {
-    text-align: center;
-    background: linear-gradient(135deg, rgba(255,60,172,0.08), rgba(255,204,0,0.08));
-    border: 1px solid rgba(255,255,255,0.05);
-    border-radius: 24px;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 60px 20px;
-  }
-  .counter h2 { color: var(--accent); margin-bottom: 40px; font-size: clamp(2rem, 5vw, 2.5rem); }
-  .counter-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 30px;
-  }
-  .count-item .num {
-    font-size: clamp(2.5rem, 6vw, 3.5rem);
-    font-weight: 800;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .count-item .label { color: #aaa; margin-top: 8px; font-size: 1rem; }
+  /* LIGHTBOX */
+  .lightbox{ position:fixed; inset:0; z-index:1005; display:none; align-items:center; justify-content:center; background:rgba(9,7,20,.9); backdrop-filter:blur(10px); padding:20px; }
+  .lightbox.open{ display:flex; animation:lbIn .25s ease; }
+  @keyframes lbIn{ from{ opacity:0; } to{ opacity:1; } }
+  .lb-figure{ position:relative; max-width:min(92vw,760px); width:100%; }
+  .lb-frame{ position:relative; border-radius:18px; overflow:hidden; border:1px solid rgba(255,60,172,.5); box-shadow:0 30px 90px rgba(0,0,0,.6); aspect-ratio:1; background:var(--surface); }
+  .lb-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .lb-cap{ margin-top:14px; text-align:center; color:var(--acid); font-weight:700; font-size:1.05rem; }
+  .lb-count{ text-align:center; color:var(--muted); font-size:.85rem; margin-top:6px; }
+  .lb-btn{ position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border-radius:50%; border:1px solid rgba(34,211,238,.6); background:rgba(23,20,50,.9); color:var(--cyan); font-size:1.3rem; transition:.2s; z-index:2; }
+  .lb-btn:hover{ background:var(--cyan); color:#000; }
+  .lb-prev{ left:-58px; } .lb-next{ right:-58px; }
+  .lb-close{ position:absolute; top:-52px; right:0; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,85,85,.6); background:rgba(23,20,50,.9); color:var(--danger); font-size:1.1rem; }
+  .lb-close:hover{ background:var(--danger); color:#000; }
+  @media (max-width:900px){ .lb-prev{ left:8px; } .lb-next{ right:8px; } .lb-close{ top:8px; right:8px; } }
 
-  .contact { text-align: center; padding-bottom: 120px; }
-  .contact h2 { color: var(--accent); font-size: clamp(2rem, 5vw, 2.5rem); margin-bottom: 20px; }
-  .btn {
-    display: inline-block;
-    padding: 18px 45px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    color: #000;
-    font-weight: 800;
-    font-size: 1.1rem;
-    border: none;
-    border-radius: 50px;
-    transition: transform 0.2s, box-shadow 0.3s;
-    position: relative;
-    overflow: hidden;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .btn { cursor: none; }
-  }
-  .btn:hover { transform: scale(1.05); box-shadow: 0 10px 40px rgba(255,60,172,0.4); }
-  .btn:active { transform: scale(0.95); }
+  /* COUNTER / CONTACT */
+  .counter{ text-align:center; background:linear-gradient(135deg,rgba(255,60,172,.09),rgba(34,211,238,.07)); border:1px solid rgba(124,92,255,.25); border-radius:24px; max-width:960px; margin:0 auto; padding:60px 20px; }
+  .counter-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:30px; }
+  .num{ font-size:clamp(2.5rem,6vw,3.5rem); font-weight:800; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .label{ color:var(--muted); margin-top:8px; }
+  .contact{ text-align:center; padding-bottom:120px; }
+  .contact p{ color:var(--muted); max-width:520px; margin:0 auto 30px; }
+  .btn{ display:inline-block; padding:18px 42px; background:var(--grad); color:#000; font-weight:800; font-size:1.05rem; border:none; border-radius:50px; transition:transform .2s,box-shadow .3s; text-transform:uppercase; letter-spacing:1px; text-decoration:none; }
+  .btn:hover{ transform:scale(1.05); box-shadow:0 10px 40px rgba(255,60,172,.4); }
+  .btn:active{ transform:scale(.95); }
+  .btn.ghost{ background:transparent; color:var(--cyan); border:2px solid var(--cyan); margin-left:14px; }
+  .btn.ghost:hover{ box-shadow:0 10px 40px rgba(34,211,238,.3); }
+  @media (max-width:560px){ .btn.ghost{ margin:14px 0 0; } }
 
-  .toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: rgba(255, 204, 0, 0.95);
-    color: #000;
-    padding: 15px 30px;
-    border-radius: 50px;
-    font-weight: bold;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    z-index: 10001;
-    opacity: 0;
-    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .toast.show {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-  }
+  .toast{ position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(120px); background:var(--acid); color:#000; padding:15px 30px; border-radius:50px; font-weight:800; box-shadow:0 10px 30px rgba(0,0,0,.4); z-index:1006; opacity:0; transition:.4s cubic-bezier(.22,1,.36,1); }
+  .toast.show{ transform:translateX(-50%); opacity:1; }
+  .confetti{ position:fixed; width:10px; height:10px; pointer-events:none; z-index:1004; }
+  .easter-egg{ position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0); font-size:clamp(8rem,20vw,15rem); z-index:1007; transition:transform .6s cubic-bezier(.68,-.55,.27,1.55); pointer-events:none; filter:drop-shadow(0 0 30px rgba(255,60,172,.8)); }
+  .easter-egg.show{ transform:translate(-50%,-50%) scale(1) rotate(360deg); }
+  footer{ text-align:center; padding:30px 20px; color:var(--muted); font-size:.9rem; position:relative; z-index:2; border-top:1px solid rgba(124,92,255,.2); }
 
-  .confetti {
-    position: fixed;
-    width: 10px; height: 10px;
-    pointer-events: none;
-    z-index: 9998;
-  }
-
-  .easter-egg {
-    position: fixed;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%) scale(0);
-    font-size: clamp(8rem, 20vw, 15rem);
-    z-index: 10000;
-    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-    pointer-events: none;
-    filter: drop-shadow(0 0 30px rgba(255, 60, 172, 0.8));
-  }
-  .easter-egg.show { transform: translate(-50%, -50%) scale(1) rotate(360deg); }
-
-  footer {
-    text-align: center;
-    padding: 30px 20px;
-    color: #666;
-    font-size: 0.9rem;
-    position: relative;
-    z-index: 2;
-    border-top: 1px solid rgba(255,255,255,0.05);
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; }
   }
 </style>
 </head>
 <body>
 
+<div class="progress" id="progress"></div>
 <div class="cursor" id="cursor"></div>
-<div class="emoji-bg" id="emojiBg"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="emoji-bg" id="emojiBg" aria-hidden="true"></div>
 
-<section class="hero">
+<nav aria-label="Основная навигация">
+  <div class="logo">🗿 Влад Мемов</div>
+  <div class="nav-links">
+    <a href="#about" data-sec="about">🧠 <span>Обо мне</span></a>
+    <a href="#gallery" data-sec="gallery">🖼️ <span>Галерея</span></a>
+    <a href="#stats" data-sec="stats">📊 <span>Статистика</span></a>
+    <a href="#contact" data-sec="contact">📬 <span>Контакты</span></a>
+  </div>
+  <button class="sound-btn" id="soundBtn" aria-pressed="true" title="Звук вкл/выкл">🔊 Звук</button>
+</nav>
+
+<section class="hero" id="hero">
   <div class="avatar-wrapper" id="avatarWrapper">
-    <div class="avatar" id="avatar" role="button" aria-label="Сменить аватар">🗿</div>
+    <div class="avatar" id="avatar" role="button" tabindex="0" aria-label="Сменить аватар">🗿</div>
   </div>
   <h1>Влад Мемов</h1>
   <div class="typed" id="typed"></div>
   <div class="scroll-hint" aria-hidden="true">↓</div>
 </section>
 
-<section class="about">
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<section class="about reveal" id="about">
   <h2>🧠 Обо мне</h2>
   <div class="skills">
-    <div class="skill">
-      <span class="emoji">😂</span>
-      <h3>Мемология</h3>
-      <p>Создание мемов с 2012 года</p>
-      <div class="bar"><div class="bar-fill" data-width="98%"></div></div>
-    </div>
-    <div class="skill">
-      <span class="emoji">🔥</span>
-      <h3>Рофлы</h3>
-      <p>Уровень: бог рофла</p>
-      <div class="bar"><div class="bar-fill" data-width="95%"></div></div>
-    </div>
-    <div class="skill">
-      <span class="emoji">💀</span>
-      <h3>Чёрный юмор</h3>
-      <p>Не для слабонервных</p>
-      <div class="bar"><div class="bar-fill" data-width="87%"></div></div>
-    </div>
-    <div class="skill">
-      <span class="emoji">🤡</span>
-      <h3>Кринж-менеджмент</h3>
-      <p>Превращаю кринж в искусство</p>
-      <div class="bar"><div class="bar-fill" data-width="92%"></div></div>
-    </div>
+    <div class="skill"><span class="emoji">😂</span><h3>Мемология</h3><p>Создание мемов с 2012 года</p><div class="bar"><div class="bar-fill" data-width="98%"></div></div></div>
+    <div class="skill"><span class="emoji">🔥</span><h3>Рофлы</h3><p>Уровень: бог рофла</p><div class="bar"><div class="bar-fill" data-width="95%"></div></div></div>
+    <div class="skill"><span class="emoji">💀</span><h3>Чёрный юмор</h3><p>Не для слабонервных</p><div class="bar"><div class="bar-fill" data-width="87%"></div></div></div>
+    <div class="skill"><span class="emoji">🤡</span><h3>Кринж-менеджмент</h3><p>Превращаю кринж в искусство</p><div class="bar"><div class="bar-fill" data-width="92%"></div></div></div>
   </div>
 </section>
 
-<section class="gallery">
+<section class="gallery reveal" id="gallery">
   <h2>🖼️ Зал славы мемов</h2>
-  <div class="memes">
-    
-    <!-- Мем 1: Волк -->
-    <div class="meme">
-      <img src="https://i.imgur.com/8QJvF9k.jpg" alt="Волк" loading="lazy">
-      <div class="meme-text top">БЕЗУМНО</div>
-      <div class="meme-text bottom">МОЖНО БЫТЬ ПЕРВЫМ</div>
-      <div class="meme-caption">Когда ты первый, но все думают что ты странный</div>
-    </div>
-
-    <!-- Мем 2: Бульдог в качелях -->
-    <div class="meme">
-      <img src="https://i.imgur.com/Kx9vF2m.jpg" alt="Бульдог" loading="lazy">
-      <div class="meme-caption">Когда понедельник, но ты уже в режиме пятницы</div>
-    </div>
-
-    <!-- Мем 3: Черепаха за ноутбуком -->
-    <div class="meme">
-      <img src="https://i.imgur.com/3QJvF9k.jpg" alt="Черепаха" loading="lazy">
-      <div class="meme-caption">Когда дедлайн вчера, но ты работаешь в своём темпе</div>
-    </div>
-
-    <!-- Мем 4: Сом в цилиндре -->
-    <div class="meme">
-      <img src="https://i.imgur.com/5QJvF9k.jpg" alt="Сом" loading="lazy">
-      <div class="meme-caption">Когда зашёл в чат как настоящий джентльмен</div>
-    </div>
-
-    <!-- Мем 5: Табличка -->
-    <div class="meme">
-      <img src="https://i.imgur.com/7QJvF9k.jpg" alt="Табличка" loading="lazy">
-      <div class="meme-text top">ВЕСЕЛАЯ ЖИЗНЬ</div>
-      <div class="meme-text bottom">ВОТ И ВСЁ...</div>
-      <div class="meme-caption">Когда закончил сериал и не знаешь что делать с жизнью</div>
-    </div>
-
-    <!-- Мем 6: Акула -->
-    <div class="meme">
-      <img src="https://i.imgur.com/9QJvF9k.jpg" alt="Акула" loading="lazy">
-      <div class="meme-text top">РЕДКОЕ ФОТО:</div>
-      <div class="meme-text bottom">АКУЛА УДАРИЛАСЬ МИЗИНЦЕМ О ТУМБОЧКУ</div>
-      <div class="meme-caption">Боль, которую понимает каждый</div>
-    </div>
-
-    <!-- Мем 7: Ёж в смокинге -->
-    <div class="meme">
-      <img src="https://i.imgur.com/2QJvF9k.jpg" alt="Ёж" loading="lazy">
-      <div class="meme-caption">Когда пришёл на встречу с самим собой</div>
-    </div>
-
-    <!-- Мем 8: Медведь -->
-    <div class="meme">
-      <img src="https://i.imgur.com/4QJvF9k.jpg" alt="Медведь" loading="lazy">
-      <div class="meme-text top">МАТВЕЙ ВПУСТИ</div>
-      <div class="meme-text bottom">ТУТ ХОЛОДНО</div>
-      <div class="meme-caption">Когда забыл ключи и стоишь под дверью</div>
-    </div>
-
-    <!-- Мем 9: Тюлень -->
-    <div class="meme">
-      <img src="https://i.imgur.com/6QJvF9k.jpg" alt="Тюлень" loading="lazy">
-      <div class="meme-caption">Когда сказал "начну диету с понедельника"</div>
-    </div>
-
-    <!-- Мем 10: Лампа -->
-    <div class="meme">
-      <img src="https://i.imgur.com/1QJvF9k.jpg" alt="Лампа" loading="lazy">
-      <div class="meme-caption">Когда понял что ничего не понял</div>
-    </div>
-
-    <!-- Мем 11: Однажды -->
-    <div class="meme">
-      <img src="https://i.imgur.com/0QJvF9k.jpg" alt="Однажды" loading="lazy">
-      <div class="meme-text top">ОДНАЖДЫ</div>
-      <div class="meme-caption">Начало любой истории в 3 часа ночи</div>
-    </div>
-
-    <!-- Мем 12: Крыса -->
-    <div class="meme">
-      <img src="https://i.imgur.com/8RJvF9k.jpg" alt="Крыса" loading="lazy">
-      <div class="meme-text top">Я БУДУ СИЯТЬ</div>
-      <div class="meme-text bottom">НЕСМОТРЯ НИ НА ЧТО</div>
-      <div class="meme-caption">Мотивация на каждый день</div>
-    </div>
-
-    <!-- Мем 13: Щенок -->
-    <div class="meme">
-      <img src="https://i.imgur.com/3RJvF9k.jpg" alt="Щенок" loading="lazy">
-      <div class="meme-text top">КОГДА ПЕРЕПИЛ ЧЕРНОГОЛОВКИ</div>
-      <div class="meme-caption">Утро после пятницы</div>
-    </div>
-
-    <!-- Мем 14: Бь -->
-    <div class="meme">
-      <img src="https://i.imgur.com/5RJvF9k.jpg" alt="Бь" loading="lazy">
-      <div class="meme-text bottom">БЬ</div>
-      <div class="meme-caption">Когда нет слов, только эмоции</div>
-    </div>
-
-    <!-- Мем 15: Котёнок и рыцарь -->
-    <div class="meme">
-      <img src="https://i.imgur.com/7RJvF9k.jpg" alt="Котёнок" loading="lazy">
-      <div class="meme-caption">Когда дедлайн завтра, но ты уже в раю</div>
-    </div>
-
-    <!-- Мем 16: Лев и шимпанзе -->
-    <div class="meme">
-      <img src="https://i.imgur.com/9RJvF9k.jpg" alt="Лев" loading="lazy">
-      <div class="meme-caption">Когда все паникуют, а ты в режиме дзен</div>
-    </div>
-
-    <!-- Мем 17: Кролик -->
-    <div class="meme">
-      <img src="https://i.imgur.com/2SJvF9k.jpg" alt="Кролик" loading="lazy">
-      <div class="meme-caption">OwO что это? Это пятница!</div>
-    </div>
-
-    <!-- Мем 18: Патрик -->
-    <div class="meme">
-      <img src="https://i.imgur.com/4SJvF9k.jpg" alt="Патрик" loading="lazy">
-      <div class="meme-caption">Когда нашёл баг, но он оказался фичей</div>
-    </div>
-
-    <!-- Мем 19: Спайдермены -->
-    <div class="meme">
-      <img src="https://i.imgur.com/6SJvF9k.jpg" alt="Спайдермены" loading="lazy">
-      <div class="meme-caption">Когда три версии тебя спорят кто виноват</div>
-    </div>
-
-    <!-- Мем 20: Витя -->
-    <div class="meme">
-      <img src="https://i.imgur.com/1SJvF9k.jpg" alt="Витя" loading="lazy">
-      <div class="meme-text top">ВИТЯ ГДЕ НЯМ НЯМ</div>
-      <div class="meme-caption">Когда друг обещал скинуть мемы</div>
-    </div>
-
-    <!-- Мем 21: Roll Safe -->
-    <div class="meme">
-      <img src="https://i.imgur.com/3SJvF9k.jpg" alt="Roll Safe" loading="lazy">
-      <div class="meme-caption">Нельзя провалить дедлайн, если не начинать проект</div>
-    </div>
-
-    <!-- Мем 22: Пердыня -->
-    <div class="meme">
-      <img src="https://i.imgur.com/5SJvF9k.jpg" alt="Пердыня" loading="lazy">
-      <div class="meme-text bottom">ПЕРДЫНЯ</div>
-      <div class="meme-caption">Когда скрестили дыню и персик</div>
-    </div>
-
-    <!-- Мем 23: Лебедь рак щука -->
-    <div class="meme">
-      <img src="https://i.imgur.com/7SJvF9k.jpg" alt="Лебедь" loading="lazy">
-      <div class="meme-text top">ЛЕБЕДЬ, РАК И ЩУКА.</div>
-      <div class="meme-caption">Когда команда работает как единое целое (нет)</div>
-    </div>
-
-    <!-- Мем 24: Шекспир -->
-    <div class="meme">
-      <img src="https://i.imgur.com/9SJvF9k.jpg" alt="Шекспир" loading="lazy">
-      <div class="meme-text top">WILLIAM + PEAR</div>
-      <div class="meme-text bottom">WILLIAM SHAKESPEARE</div>
-      <div class="meme-caption">Английский юмор на максимум</div>
-    </div>
-
-    <!-- Мем 25: Пизанская башня -->
-    <div class="meme">
-      <img src="https://i.imgur.com/2MJvF9k.jpg" alt="Пиза" loading="lazy">
-      <div class="meme-caption">Когда делаешь лунную походку на работе</div>
-    </div>
-
-    <!-- Мем 26: Свобода -->
-    <div class="meme">
-      <img src="https://i.imgur.com/4MJvF9k.jpg" alt="Свобода" loading="lazy">
-      <div class="meme-caption">Когда тень знает больше чем ты</div>
-    </div>
-
-    <!-- Мем 27: Обезьяна палец вверх -->
-    <div class="meme">
-      <img src="https://i.imgur.com/6MJvF9k.jpg" alt="Обезьяна" loading="lazy">
-      <div class="meme-caption">Когда всё плохо, но ты держишься</div>
-    </div>
-
-    <!-- Мем 28: Selfie monkey -->
-    <div class="meme">
-      <img src="https://i.imgur.com/8MJvF9k.jpg" alt="Selfie" loading="lazy">
-      <div class="meme-caption">Когда сделал селфи и оно получилось огонь</div>
-    </div>
-
-  </div>
+  <div class="gallery-head" id="chips" role="group" aria-label="Фильтр мемов"></div>
+  <div class="memes" id="memes"></div>
+  <p class="gallery-note">Фото грузятся живьём по ссылкам и подбираются по теме мема. Не то фото? Жми <b>🎲</b> на карточке — перекатаем. Клик по мему — полный экран.</p>
+  <noscript><p class="gallery-note">Включи JavaScript, чтобы увидеть галерею.</p></noscript>
 </section>
 
-<section class="counter">
+<section class="counter reveal" id="stats">
   <h2>📊 Моя статистика</h2>
   <div class="counter-grid">
-    <div class="count-item"><div class="num" data-target="1337">0</div><div class="label">мемов создано</div></div>
-    <div class="count-item"><div class="num" data-target="420">0</div><div class="label">тыс. просмотров</div></div>
-    <div class="count-item"><div class="num" data-target="69">0</div><div class="label">наград</div></div>
-    <div class="count-item"><div class="num" data-target="9999">0</div><div class="label">уровень кринжа</div></div>
+    <div><div class="num" data-target="1337">0</div><div class="label">мемов создано</div></div>
+    <div><div class="num" data-target="420">0</div><div class="label">тыс. просмотров</div></div>
+    <div><div class="num" data-target="69">0</div><div class="label">наград</div></div>
+    <div><div class="num" data-target="9999">0</div><div class="label">уровень кринжа</div></div>
   </div>
 </section>
 
-<section class="contact">
+<section class="contact reveal" id="contact">
   <h2>📬 Связаться со мной</h2>
-  <p style="color:#aaa; margin-bottom:30px; max-width: 500px; margin-left: auto; margin-right: auto;">Готов к коллабам, рофлам и серьёзным обсуждениям мемов. Нажми кнопку, чтобы получить мои контакты.</p>
+  <p>Готов к коллабам, рофлам и серьёзным обсуждениям мемов. Нажми кнопку — контакт скопируется в буфер.</p>
   <button class="btn" id="contactBtn">🎉 Получить контакт</button>
+  <a class="btn ghost" href="mailto:vlad@memes.dev">✉️ Написать письмо</a>
 </section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр мема">
+  <div class="lb-figure">
+    <button class="lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущий мем">‹</button>
+    <div class="lb-frame" id="lbFrame"></div>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Следующий мем">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+    <div class="lb-count" id="lbCount"></div>
+  </div>
+</div>
 
 <div class="easter-egg" id="egg">🦄</div>
 <div class="toast" id="toast">📋 Скопировано: vlad@memes.dev</div>
 
-<footer>© 2026 Влад Мемов · Сделано с 💀 и ☕</footer>
+<footer>© 2026 Влад Мемов · Сделано с 💀 и ☕ · Konami-код всё ещё работает</footer>
 
 <script>
-// ===== Кастомный курсор =====
-const cursor = document.getElementById('cursor');
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  document.addEventListener('mousemove', e => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
+'use strict';
+/* ================= ДАННЫЕ МЕМОВ =================
+   kw — теги для живого фото-источника, lock — сид кадра,
+   top/bottom — мемный текст поверх, cat — категория. */
+const MEMES = [
+ {id:1, kw:'wolf',            lock:11, cat:'animals', emoji:'🐺', top:'БЕЗУМНО', bottom:'МОЖНО БЫТЬ ПЕРВЫМ', cap:'Когда ты первый, но все думают что ты странный'},
+ {id:2, kw:'bulldog,dog',     lock:22, cat:'animals', emoji:'🐶', cap:'Когда понедельник, но ты уже в режиме пятницы'},
+ {id:3, kw:'turtle',          lock:33, cat:'animals', emoji:'🐢', cap:'Дедлайн вчера, но я работаю в своём темпе'},
+ {id:4, kw:'catfish,fish',    lock:44, cat:'animals', emoji:'🐟', cap:'Зашёл в чат как настоящий джентльмен'},
+ {id:5, kw:'road,sign',       lock:55, cat:'absurd',  emoji:'🪧', top:'ВЕСЕЛАЯ ЖИЗНЬ', bottom:'ВОТ И ВСЁ...', cap:'Когда закончил сериал и не знаешь что делать с жизнью'},
+ {id:6, kw:'shark',           lock:66, cat:'animals', emoji:'🦈', top:'РЕДКОЕ ФОТО:', bottom:'АКУЛА УДАРИЛАСЬ МИЗИНЦЕМ О ТУМБОЧКУ', cap:'Боль, которую понимает каждый'},
+ {id:7, kw:'hedgehog',        lock:77, cat:'animals', emoji:'🦔', cap:'Пришёл на встречу с самим собой'},
+ {id:8, kw:'polar,bear',      lock:88, cat:'animals', emoji:'🐻‍❄️', top:'МАТВЕЙ ВПУСТИ', bottom:'ТУТ ХОЛОДНО', cap:'Когда забыл ключи и стоишь под дверью'},
+ {id:9, kw:'seal',            lock:99, cat:'animals', emoji:'🦭', cap:'Сказал «начну диету с понедельника»'},
+ {id:10,kw:'cartoon,comic',   lock:110,cat:'toons',   emoji:'💡', cap:'Когда понял что ничего не понял'},
+ {id:11,kw:'hat,man',         lock:121,cat:'toons',   emoji:'🎩', top:'ОДНАЖДЫ', cap:'Начало любой истории в 3 часа ночи'},
+ {id:12,kw:'rat,mouse',       lock:132,cat:'toons',   emoji:'🐀', top:'Я БУДУ СИЯТЬ', bottom:'НЕСМОТРЯ НИ НА ЧТО', cap:'Мотивация на каждый день'},
+ {id:13,kw:'puppy,dog',       lock:143,cat:'animals', emoji:'🐶', top:'КОГДА ПЕРЕПИЛ ЧЕРНОГОЛОВКИ', cap:'Утро после пятницы'},
+ {id:14,kw:'snake',           lock:154,cat:'absurd',  emoji:'🐍', bottom:'БЬ', cap:'Когда нет слов, только эмоции'},
+ {id:15,kw:'kitten,cat',      lock:165,cat:'animals', emoji:'🐱', cap:'Дедлайн завтра, но я уже в раю'},
+ {id:16,kw:'lion',            lock:176,cat:'animals', emoji:'🦁', cap:'Все паникуют, а я в режиме дзен'},
+ {id:17,kw:'rabbit',          lock:187,cat:'toons',   emoji:'🐰', cap:'OwO что это? Это пятница!'},
+ {id:18,kw:'starfish',        lock:198,cat:'toons',   emoji:'⭐', cap:'Нашёл баг, но он оказался фичей'},
+ {id:19,kw:'spider',          lock:209,cat:'toons',   emoji:'🕷️', cap:'Три версии меня спорят кто виноват'},
+ {id:20,kw:'man,face',        lock:220,cat:'absurd',  emoji:'🧔', top:'ВИТЯ ГДЕ НЯМ НЯМ', cap:'Когда друг обещал скинуть мемы'},
+ {id:21,kw:'man,portrait',    lock:231,cat:'classic', emoji:'🧠', cap:'Нельзя провалить дедлайн, если не начинать проект'},
+ {id:22,kw:'peach,fruit',     lock:242,cat:'absurd',  emoji:'🍑', bottom:'ПЕРДЫНЯ', cap:'Скрестили дыню и персик'},
+ {id:23,kw:'swan',            lock:253,cat:'classic', emoji:'🦢', top:'ЛЕБЕДЬ, РАК И ЩУКА.', cap:'Команда работает как единое целое (нет)'},
+ {id:24,kw:'pear',            lock:264,cat:'classic', emoji:'🍐', top:'WILLIAM + PEAR', bottom:'WILLIAM SHAKESPEARE', cap:'Английский юмор на максимум'},
+ {id:25,kw:'pisa,tower',      lock:275,cat:'classic', emoji:'🗼', cap:'Делаю лунную походку на работе'},
+ {id:26,kw:'street,sign',     lock:286,cat:'absurd',  emoji:'🏪', cap:'Когда тень знает больше чем ты'},
+ {id:27,kw:'monkey',          lock:297,cat:'animals', emoji:'🐒', cap:'Всё плохо, но я держусь'},
+ {id:28,kw:'macaque,monkey',  lock:308,cat:'classic', emoji:'🐵', cap:'Сделал селфи и оно получилось огонь'}
+];
+const CATS = [ ['all','✨ Все'], ['animals','🐾 Животные'], ['toons','🎨 Мультики'], ['classic','🏛️ Классика'], ['absurd','🤡 Абсурд'] ];
+
+/* ============ ИСТОЧНИКИ КАРТИНОК + ФОЛЛБЭКИ ============ */
+const svgTile = m => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+ `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2350"/><stop offset="1" stop-color="#171432"/></linearGradient></defs><rect width="480" height="480" fill="url(#g)"/><text x="240" y="255" font-size="170" text-anchor="middle">${m.emoji}</text><text x="240" y="365" font-size="26" fill="#a9a3c2" text-anchor="middle" font-family="sans-serif">мем в пути…</text></svg>`);
+function srcFor(m, size){
+  const stage = +(m.stage || 0);
+  if (stage === 0) return `https://loremflickr.com/${size}/${size}/${m.kw}?lock=${m.lock}`;
+  if (stage === 1) return `https://picsum.photos/seed/mem${m.id}-${m.lock}/${size}/${size}`;
+  return svgTile(m);
+}
+function attachFallback(img, m, size){
+  img.addEventListener('error', () => {
+    if ((m.stage || 0) < 2){ m.stage = (m.stage || 0) + 1; img.src = srcFor(m, size); }
   });
-  document.querySelectorAll('a, button, .meme, .skill, .avatar').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-  });
+  img.addEventListener('load', () => img.classList.remove('loading'));
 }
 
-// ===== Летающие эмодзи =====
-const emojis = ['😂','🗿','💀','🔥','🤡','😎','👽','🦄','🍕','🎮','💩','👑'];
+/* ================= ЗВУК ================= */
+let soundOn = true, actx = null;
+const soundBtn = document.getElementById('soundBtn');
+soundBtn.addEventListener('click', () => {
+  soundOn = !soundOn;
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  soundBtn.textContent = soundOn ? '🔊 Звук' : '🔇 Тихо';
+  if (soundOn) pop(700);
+});
+function ac(){ if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; }
+function pop(freq){
+  if (!soundOn) return;
+  try{
+    const c = ac(), o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(freq, c.currentTime);
+    o.frequency.exponentialRampToValueAtTime(freq * .35, c.currentTime + .09);
+    g.gain.setValueAtTime(.12, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .12);
+    o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .13);
+  }catch(e){}
+}
+function tada(){ if (!soundOn) return; [523,659,784,1046].forEach((f,i)=>setTimeout(()=>pop(f), i*90)); }
+
+/* ================= ГАЛЕРЕЯ ================= */
+const grid = document.getElementById('memes');
+const chipsBox = document.getElementById('chips');
+let state = { cat:'all', order: MEMES.map(m=>m.id) };
+const byId = id => MEMES.find(m=>m.id===id);
+const visible = () => state.order.map(byId).filter(m => state.cat==='all' || m.cat===state.cat);
+
+CATS.forEach(([key,label],i) => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (i===0?' on':''); b.dataset.cat = key;
+  const n = key==='all' ? MEMES.length : MEMES.filter(m=>m.cat===key).length;
+  b.textContent = `${label} · ${n}`;
+  b.addEventListener('click', () => {
+    state.cat = key;
+    chipsBox.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c===b));
+    render(); pop(600);
+  });
+  chipsBox.appendChild(b);
+});
+const shuffleBtn = document.createElement('button');
+shuffleBtn.className = 'shuffle-btn'; shuffleBtn.textContent = '🎲 Перемешать всё';
+shuffleBtn.addEventListener('click', () => {
+  for (let i=state.order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [state.order[i],state.order[j]]=[state.order[j],state.order[i]]; }
+  render(); pop(500);
+});
+chipsBox.appendChild(shuffleBtn);
+
+function render(){
+  grid.innerHTML = '';
+  visible().forEach((m,i) => {
+    const card = document.createElement('article');
+    card.className = 'meme'; card.dataset.id = m.id; card.tabIndex = 0;
+    card.style.animationDelay = Math.min(i*45, 500) + 'ms';
+    card.setAttribute('aria-label', m.cap);
+    const img = document.createElement('img');
+    img.loading = 'lazy'; img.decoding = 'async'; img.alt = m.cap;
+    img.className = 'loading'; img.src = srcFor(m, 480);
+    attachFallback(img, m, 480);
+    card.appendChild(img);
+    if (m.top){ const t=document.createElement('div'); t.className='meme-text top'; t.textContent=m.top; card.appendChild(t); }
+    if (m.bottom){ const t=document.createElement('div'); t.className='meme-text bottom'; t.textContent=m.bottom; card.appendChild(t); }
+    const cap = document.createElement('div'); cap.className='meme-caption'; cap.textContent=m.cap; card.appendChild(cap);
+    const rr = document.createElement('button'); rr.className='reroll'; rr.textContent='🎲';
+    rr.setAttribute('aria-label','Другое фото для этого мема'); rr.dataset.reroll = m.id;
+    card.appendChild(rr);
+    grid.appendChild(card);
+  });
+}
+render();
+
+grid.addEventListener('click', e => {
+  const rr = e.target.closest('[data-reroll]');
+  if (rr){
+    e.stopPropagation();
+    const m = byId(+rr.dataset.reroll);
+    m.lock = 1 + Math.floor(Math.random()*9999); m.stage = 0;
+    const img = rr.parentElement.querySelector('img');
+    img.classList.add('loading'); img.src = srcFor(m, 480);
+    rr.classList.remove('spin'); void rr.offsetWidth; rr.classList.add('spin');
+    pop(820);
+    return;
+  }
+  const card = e.target.closest('.meme');
+  if (card){ openLightbox(+card.dataset.id); }
+});
+grid.addEventListener('keydown', e => {
+  if ((e.key==='Enter'||e.key===' ') && e.target.classList.contains('meme')){ e.preventDefault(); openLightbox(+e.target.dataset.id); }
+});
+
+/* ================= LIGHTBOX ================= */
+const lb = document.getElementById('lightbox'), lbFrame = document.getElementById('lbFrame'),
+      lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+let lbId = null, lastFocus = null;
+function openLightbox(id){
+  lbId = id; lastFocus = document.activeElement;
+  paintLightbox();
+  lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  document.getElementById('lbClose').focus();
+  pop(660);
+  const r = lbFrame.getBoundingClientRect();
+  confetti(r.left + r.width/2, r.top + r.height/2, 26);
+}
+function paintLightbox(){
+  const m = byId(lbId), list = visible(), idx = list.findIndex(x=>x.id===lbId);
+  lbFrame.innerHTML = '';
+  const img = document.createElement('img'); img.alt = m.cap; img.src = srcFor(m, 900);
+  attachFallback(img, m, 900); lbFrame.appendChild(img);
+  if (m.top){ const t=document.createElement('div'); t.className='meme-text top'; t.textContent=m.top; lbFrame.appendChild(t); }
+  if (m.bottom){ const t=document.createElement('div'); t.className='meme-text bottom'; t.textContent=m.bottom; lbFrame.appendChild(t); }
+  lbCap.textContent = m.cap;
+  lbCount.textContent = `${idx+1} / ${list.length} · ${m.emoji}`;
+}
+function closeLightbox(){ lb.classList.remove('open'); document.body.style.overflow=''; lbId=null; if (lastFocus) lastFocus.focus(); }
+function step(d){
+  const list = visible(); if (!list.length) return;
+  let i = list.findIndex(x=>x.id===lbId); i = (i + d + list.length) % list.length;
+  lbId = list[i].id; paintLightbox(); pop(560);
+}
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbPrev').addEventListener('click', ()=>step(-1));
+document.getElementById('lbNext').addEventListener('click', ()=>step(1));
+lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key==='Escape') closeLightbox();
+  if (e.key==='ArrowLeft') step(-1);
+  if (e.key==='ArrowRight') step(1);
+});
+
+/* ================= КУРСОР ================= */
+const cursor = document.getElementById('cursor');
+const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+if (fine){
+  document.addEventListener('mousemove', e => { cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px'; });
+  document.addEventListener('mouseover', e => { if (e.target.closest('a,button,.meme,.skill,.avatar,.chip')) cursor.classList.add('hover'); });
+  document.addEventListener('mouseout',  e => { if (e.target.closest('a,button,.meme,.skill,.avatar,.chip')) cursor.classList.remove('hover'); });
+}
+
+/* ================= ФОН / ТИКЕР ================= */
+const emojis = ['😂','🗿','💀','🔥','🤡','😎','','🦄','','🎮','','👑'];
 const bg = document.getElementById('emojiBg');
-for (let i = 0; i < 20; i++) {
+const EMO_N = window.innerWidth < 700 ? 10 : 18;
+for (let i=0;i<EMO_N;i++){
   const s = document.createElement('span');
-  s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-  s.style.left = Math.random() * 100 + '%';
-  s.style.fontSize = (1 + Math.random() * 2) + 'rem';
-  s.style.animationDuration = (10 + Math.random() * 20) + 's';
-  s.style.animationDelay = -Math.random() * 20 + 's';
+  s.textContent = emojis[i % emojis.length];
+  s.style.left = Math.random()*100+'%';
+  s.style.fontSize = (1+Math.random()*2)+'rem';
+  s.style.animationDuration = (10+Math.random()*20)+'s';
+  s.style.animationDelay = -Math.random()*20+'s';
   bg.appendChild(s);
 }
+const tickItems = ['<b>1337</b> мемов создано','<em>chief meme officer</em>','<s>кринж — это искусство</s>','мемы — это серьёзно 💼','<b>↑↑↓↓←→←→BA</b>','рофл уровня бог 👑','<em>с 2012 года в мемологии</em>','<s>не для слабонервных</s>'];
+document.getElementById('tickerTrack').innerHTML = (tickItems.join(' <span style="color:var(--violet)">✦</span> ')+' <span style="color:var(--violet)">✦</span> ').repeat(2);
 
-// ===== Печатающийся текст =====
-const phrases = [
-  'Chief Meme Officer 🏆',
-  'Повелитель рофлов 👑',
-  'Архитектор кринжа 🤡',
-  'Легенда рунета 🗿',
-  'Мемы — это серьёзно 💼'
-];
+/* ================= ТЕКСТ / АВАТАР ================= */
+const phrases = ['Chief Meme Officer 🏆','Повелитель рофлов 👑','Архитектор кринжа 🤡','Легенда рунета 🗿','Мемы — это серьёзно 💼'];
 const typed = document.getElementById('typed');
-let pi = 0, ci = 0, deleting = false;
-function type() {
+let pi=0, ci=0, deleting=false;
+(function type(){
   const cur = phrases[pi];
-  typed.textContent = cur.substring(0, ci);
-  if (!deleting && ci < cur.length) { ci++; setTimeout(type, 70); }
-  else if (deleting && ci > 0) { ci--; setTimeout(type, 40); }
-  else {
-    deleting = !deleting;
-    if (!deleting) pi = (pi + 1) % phrases.length;
-    setTimeout(type, deleting ? 1500 : 400);
-  }
-}
-type();
-
-// ===== Смена аватара =====
-const avatars = ['🗿','😎','🤡','💀','👽','🦄','🐸','🔥'];
+  typed.textContent = cur.substring(0,ci);
+  if (!deleting && ci<cur.length){ ci++; setTimeout(type,70); }
+  else if (deleting && ci>0){ ci--; setTimeout(type,40); }
+  else { deleting=!deleting; if(!deleting) pi=(pi+1)%phrases.length; setTimeout(type, deleting?1500:400); }
+})();
+const avatars = ['🗿','😎','🤡','','👽','','🐸',''];
 let ai = 0;
-document.getElementById('avatar').addEventListener('click', function() {
-  ai = (ai + 1) % avatars.length;
-  this.textContent = avatars[ai];
-  this.animate([
-    { transform: 'scale(1) rotate(0deg)' },
-    { transform: 'scale(1.3) rotate(180deg)' },
-    { transform: 'scale(1) rotate(360deg)' }
-  ], { duration: 600, easing: 'ease-out' });
+const avatar = document.getElementById('avatar');
+function cycleAvatar(){
+  ai = (ai+1)%avatars.length; avatar.textContent = avatars[ai];
+  avatar.animate([{transform:'scale(1) rotate(0)'},{transform:'scale(1.3) rotate(180deg)'},{transform:'scale(1) rotate(360deg)'}],{duration:600,easing:'ease-out'});
+  pop(740);
+}
+avatar.addEventListener('click', cycleAvatar);
+avatar.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); cycleAvatar(); } });
+if (fine) document.addEventListener('mousemove', e => {
+  const x=(e.clientX/window.innerWidth-.5)*30, y=(e.clientY/window.innerHeight-.5)*30;
+  document.getElementById('avatarWrapper').style.transform = `translate(${x}px,${y}px)`;
 });
 
-// ===== Параллакс =====
-document.addEventListener('mousemove', e => {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const x = (e.clientX / window.innerWidth - 0.5) * 30;
-  const y = (e.clientY / window.innerHeight - 0.5) * 30;
-  document.getElementById('avatarWrapper').style.transform = `translate(${x}px, ${y}px)`;
-});
-
-// ===== Анимация навыков =====
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.width = e.target.dataset.width;
-      observer.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.3 });
-document.querySelectorAll('.bar-fill').forEach(b => observer.observe(b));
-
-// ===== Счётчики =====
-const countObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const el = e.target;
-      const target = +el.dataset.target;
-      let cur = 0;
-      const step = target / 50;
-      const tick = () => {
-        cur += step;
-        if (cur < target) {
-          el.textContent = Math.floor(cur);
-          requestAnimationFrame(tick);
-        } else {
-          el.textContent = target;
-        }
-      };
-      tick();
-      countObs.unobserve(el);
-    }
-  });
-}, { threshold: 0.5 });
+/* ================= SCROLL: прогресс, навбар, reveal ================= */
+const progress = document.getElementById('progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  progress.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+const secObs = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting){
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.dataset.sec === en.target.id));
+  }
+}), {rootMargin:'-40% 0px -55% 0px'});
+['about','gallery','stats','contact'].forEach(id => secObs.observe(document.getElementById(id)));
+const revObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); revObs.unobserve(en.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+const barObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.style.width = en.target.dataset.width; barObs.unobserve(en.target); } }), {threshold:.3});
+document.querySelectorAll('.bar-fill').forEach(b => barObs.observe(b));
+const countObs = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  const el = en.target, target = +el.dataset.target; let cur = 0; const step = target/50;
+  (function tick(){ cur += step; if (cur<target){ el.textContent = Math.floor(cur); requestAnimationFrame(tick); } else el.textContent = target; })();
+  countObs.unobserve(el);
+}), {threshold:.5});
 document.querySelectorAll('.num').forEach(n => countObs.observe(n));
 
-// ===== Конфетти =====
-function confetti(x, y) {
-  const colors = ['#ffcc00','#ff3cac','#00ffaa','#ff5555','#55aaff', '#ffffff'];
-  for (let i = 0; i < 60; i++) {
-    const c = document.createElement('div');
-    c.className = 'confetti';
-    c.style.left = x + 'px';
-    c.style.top = y + 'px';
-    c.style.background = colors[Math.floor(Math.random() * colors.length)];
-    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-    
-    const angle = Math.random() * Math.PI * 2;
-    const velocity = 100 + Math.random() * 200;
-    const tx = Math.cos(angle) * velocity;
-    const ty = Math.sin(angle) * velocity + 300;
-    const rot = Math.random() * 720;
-    
+/* ================= КОНФЕТТИ / КОНТАКТ / PASXALKA ================= */
+function confetti(x, y, n=60){
+  if (document.querySelectorAll('.confetti').length > 240) return;
+  const colors = ['#ffcc00','#ff3cac','#22d3ee','#a3e635','#ff5555','#55aaff','#ffffff'];
+  for (let i=0;i<n;i++){
+    const c = document.createElement('div'); c.className='confetti';
+    c.style.left=x+'px'; c.style.top=y+'px';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.borderRadius = Math.random()>.5 ? '50%' : '2px';
+    const a=Math.random()*Math.PI*2, v=100+Math.random()*200;
     c.animate([
-      { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1 },
-      { transform: `translate(${tx}px, ${ty}px) rotate(${rot}deg) scale(0.5)`, opacity: 0 }
-    ], { 
-      duration: 1200 + Math.random() * 800, 
-      easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)' 
-    });
-    
+      {transform:'translate(0,0) rotate(0) scale(1)',opacity:1},
+      {transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+300}px) rotate(${Math.random()*720}deg) scale(.5)`,opacity:0}
+    ],{duration:1200+Math.random()*800,easing:'cubic-bezier(.25,.46,.45,.94)'});
     document.body.appendChild(c);
-    setTimeout(() => c.remove(), 2000);
+    setTimeout(()=>c.remove(),2100);
   }
 }
-
-// ===== Кнопка контакта =====
-const contactBtn = document.getElementById('contactBtn');
-const toast = document.getElementById('toast');
-let toastTimeout;
-
-contactBtn.addEventListener('click', e => {
-  const r = contactBtn.getBoundingClientRect();
-  confetti(r.left + r.width/2, r.top + r.height/2);
-  
-  navigator.clipboard.writeText('vlad@memes.dev').catch(() => {});
-  
-  toast.classList.add('show');
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => {
-    toast.classList.remove('show');
-  }, 3000);
+const toast = document.getElementById('toast'); let toastT;
+document.getElementById('contactBtn').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  confetti(r.left+r.width/2, r.top+r.height/2);
+  pop(880);
+  const done = () => { toast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>toast.classList.remove('show'),3000); };
+  if (navigator.clipboard) navigator.clipboard.writeText('vlad@memes.dev').then(done, done); else done();
 });
-
-// ===== Konami Code =====
-const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+const konami = ['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];
 let ki = 0;
 document.addEventListener('keydown', e => {
-  if (e.key.toLowerCase() === konami[ki].toLowerCase()) {
-    ki++;
-    if (ki === konami.length) {
-      const egg = document.getElementById('egg');
-      egg.classList.add('show');
-      confetti(window.innerWidth/2, window.innerHeight/2);
-      setTimeout(() => egg.classList.remove('show'), 2500);
-      ki = 0;
-    }
-  } else {
-    ki = 0;
-  }
-});
-
-// ===== Клик по мему =====
-document.querySelectorAll('.meme').forEach(m => {
-  m.addEventListener('click', e => {
-    const r = m.getBoundingClientRect();
-    confetti(r.left + r.width/2, r.top + r.height/2);
-  });
+  if (lb.classList.contains('open')) return;
+  const k = e.key.toLowerCase();
+  if (k === konami[ki]){ ki++; if (ki===konami.length){
+    const egg = document.getElementById('egg'); egg.classList.add('show');
+    confetti(innerWidth/2, innerHeight/2, 90); tada();
+    setTimeout(()=>egg.classList.remove('show'),2500); ki=0;
+  }} else ki = (k===konami[0]) ? 1 : 0;
 });
 </script>
 </body>
